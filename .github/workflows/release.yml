@@ -45,6 +45,9 @@ jobs:
           tar -xf nim.tar.xz
           echo "$RUNNER_TEMP/nim-2.2.10/bin" >> "$GITHUB_PATH"
       - name: Install source package, build executables and test the C ABI
+        env:
+          # Keep the macOS binaries usable on Ventura, including Intel Macs.
+          MACOSX_DEPLOYMENT_TARGET: "13.0"
         run: |
           nim --version
           nimble --version
