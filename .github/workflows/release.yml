@@ -1,5 +1,8 @@
-name: Build and release Nimformers
-run-name: "CI #${{ github.run_number }} · ${{ github.event.head_commit.message || github.event.pull_request.title || github.ref_name }}"
+name: Nimformers
+run-name: &version "2.1.0"
+
+env:
+  RELEASE_VERSION: *version
 
 on:
   push:
@@ -62,11 +65,14 @@ jobs:
           retention-days: 7
 
   publish:
-    name: "Publish CI #${{ github.run_number }}"
+    name: *version
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    concurrency:
+      group: nimformers-release
+      cancel-in-progress: false
     permissions:
       contents: write
       packages: write

@@ -9,9 +9,11 @@ checkpoints, datasets, or build caches.
 
 ## Release packages
 
-Each successful push to `main` publishes a [GitHub Release](https://github.com/byby-corp/nimformers-framework/releases)
-tagged `ci-N`. Its title includes the workflow run number and commit subject.
-Pull requests build and test the same files without publishing. Check downloads
+Every push to `main` builds and tests the packages. Each new version publishes a
+[GitHub Release](https://github.com/byby-corp/nimformers-framework/releases)
+with a numeric title and tag, such as `2.1.0`. To release a new version, update
+`version` in `nimformers.nimble` and `run-name` in the release workflow together.
+Existing versions remain unchanged. Pull requests only build and test. Check downloads
 against `SHA256SUMS` with `shasum -a 256`.
 
 - Choose `linux-x86_64`, `macos-arm64` (Apple Silicon) or `macos-x86_64` (Intel).
@@ -22,7 +24,7 @@ against `SHA256SUMS` with `shasum -a 256`.
 - For Nim development, extract the `-nimble.tar.gz` asset and run
   `nimble install` in the extracted directory. This archive bundles the pinned
   BybyLang runtime. Run `nimble buildSpectron` there to build both CLIs under `lib/`.
-- GitHub Packages hosts the Linux x86-64 image. Use a specific `ci-N` tag to
+- GitHub Packages hosts the Linux x86-64 image. Use a version tag such as `2.1.0` to
   reproduce a build or run the latest image with the following command.
 
 ```sh

@@ -8,9 +8,12 @@ không chứa trọng số model, checkpoint, dataset hoặc build cache.
 
 ## Gói phát hành
 
-Mỗi lần đẩy lên `main` và vượt qua kiểm thử, CI tạo một [bản phát hành trên GitHub](https://github.com/byby-corp/nimformers-framework/releases)
-với tag `ci-N`. Tiêu đề gồm số lượt chạy CI và dòng đầu của commit.
-Pull request chỉ chạy build và kiểm thử. Dùng `shasum -a 256` để đối chiếu tệp
+Mỗi lần đẩy lên `main`, CI build và kiểm thử các gói. Với mỗi phiên bản mới,
+[bản phát hành trên GitHub](https://github.com/byby-corp/nimformers-framework/releases)
+dùng cùng một số cho tiêu đề và tag, ví dụ `2.1.0`. Để phát hành phiên bản mới,
+cập nhật `version` trong `nimformers.nimble` và `run-name` trong workflow phát hành.
+Các phiên bản đã phát hành được giữ nguyên. Pull request chỉ chạy build và
+kiểm thử. Dùng `shasum -a 256` để đối chiếu tệp
 đã tải với `SHA256SUMS`.
 
 - Chọn `linux-x86_64`, `macos-arm64` (Apple Silicon) hoặc `macos-x86_64` (Intel).
@@ -21,7 +24,7 @@ Pull request chỉ chạy build và kiểm thử. Dùng `shasum -a 256` để đ
 - Để dùng thư viện Nim, giải nén tệp `-nimble.tar.gz` rồi chạy `nimble install`
   trong thư mục vừa giải nén. Gói đã có sẵn phiên bản BybyLang mà framework sử dụng.
   Lệnh `nimble buildSpectron` tại đây sẽ tạo hai chương trình trong `lib/`.
-- GitHub Packages lưu image Linux x86-64. Chọn tag `ci-N` để dùng một bản cụ thể
+- GitHub Packages lưu image Linux x86-64. Chọn tag như `2.1.0` để dùng một bản cụ thể
   hoặc chạy lệnh sau để dùng bản mới nhất.
 
 ```sh

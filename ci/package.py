@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import tarfile
@@ -53,8 +54,12 @@ def test_runtime(folder, temp):
 def build(temp):
     nimble = ["nimble", "--legacy", "-y", f"--nimbleDir:{temp / 'nimble'}"]
     manifest = json.loads(output(*nimble, "dump", "--json"))
-    number = os.getenv("GITHUB_RUN_NUMBER", "local")
-    name = f"nimformers-{manifest['version']}-ci-{number}"
+    version = manifest["version"]
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError("Expected a numeric Nimble version (major.minor.patch)")
+    if os.getenv("RELEASE_VERSION", version) != version:
+        raise ValueError("Set the workflow run-name to the version in nimformers.nimble")
+    name = f"nimformers-{version}"
     os_name = {"Darwin": "macos", "Linux": "linux"}[platform.system()]
     arch = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64"}[platform.machine()]
     source = temp / f"{name}-nimble"
@@ -62,8 +67,8 @@ def build(temp):
     stage_sources(source, manifest)
     info = (
         "Based on https://github.com/byby-corp/nimformers-framework\n"
-        f"Nimble {manifest['version']} | CI #{number}\n"
-        f"Commit {output('git', 'log', '-1', '--format=%H %s')}\n"
+        f"Version {version}\n"
+        f"Commit {output('git', 'rev-parse', 'HEAD')}\n"
         f"BybyLang {output('git', 'rev-parse', 'HEAD:vendor/bybylang')}\n"
     )
     (source / "BUILD.txt").write_text(info, encoding="utf-8")
