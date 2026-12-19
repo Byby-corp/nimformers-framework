@@ -2,11 +2,14 @@
 
 [English](readme.md) | [Tiếng Việt](readme.vi.md)
 
+[![CI](https://github.com/byby-corp/nimformers-framework/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/byby-corp/nimformers-framework/actions/workflows/release.yml)
+[Tải bản chạy sẵn](https://github.com/byby-corp/nimformers-framework/releases/latest) · [Gói Nimble và container](docs/vi/nimble-package.md#gói-phát-hành)
+
 > **formers.n** (`../formers.n/`) là runner dùng ngay của framework: một
 > `formers-cli` kiểu llama.cpp tự nhận diện model trong thư mục và chạy DeepSeek/Llama,
 > Codestral (Mamba-2, LoRA) hoặc Mamba-3 SISO 187M/1.5B. Build bằng `make formers-cli`;
 > cách dùng ở [mục formers.n](#chạy-deepseek-codestral-hoặc-mamba-3-bằng-formersn-formers-cli)
-> và [`../formers.n/README.md`](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md). Mới: **FIR**, IR phía model
+> và [`../formers.n/README.md`](https://github.com/byby-corp/formers.n/blob/main/README.md). Mới: **FIR**, IR phía model
 > (`--fir`) cho phép model tự khai báo micro-kernel; xem [FIR](docs/vi/fir.md).
 
 **Benchmark** (tok/s prefill/decode trên Tesla T4 và Intel Iris Plus 640):
@@ -124,15 +127,15 @@ Các repository chứa file model dùng bởi target inference:
 
 | Repository | Nội dung | Mã nguồn GitHub | Target Make |
 | --- | --- | --- | --- |
-| [DeepSeek Coder 6.7B NimQ](https://huggingface.co/bobbydeveloper2014/deepseek-coder-6.7b-nimq) | `model.nimq`, `config.json` và tokenizer | [DeepSeek inference](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/deepseek-inference) | `infer-deepseek`, `formers` |
-| [Codestral v0.1 7B NimQ](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-7b-nimq) | trọng số base, config và tokenizer Tekken/HF | [Codestral inference](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/codestral) | base của `infer-lora`, `formers` |
-| [Codestral v0.1 QLoRA LinearAttention](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-nimq-qlora-linearattention) | checkpoint adapter `jamba_parallel_lora.bin`, dùng base Codestral NimQ trên | [Codestral LoRA](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/codestral) | adapter của `infer-lora`, `formers` |
-| [Mamba-3 SISO 187M NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-175m-nimq) | trọng số NimQ, config/tokenizer ở root repo và gated LoRA | [Mamba-3](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
-| [Mamba-3 SISO 1.5B NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-1.5b-nimq) | trọng số NimQ, config/tokenizer ở root repo và gated LoRA | [Mamba-3](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
-| [forge-500m-chat](https://huggingface.co/bobbydeveloper2014/forge-500m-chat) | Trọng số, tokenizer và code model (`models/forge-500m-chat`) | [forge-500m-chat](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/forge-500m-chat) | `formers`, `download-fir-models` |
-| [forge-500m-chat-fir](https://huggingface.co/bobbydeveloper2014/forge-500m-chat-fir) | `model.fir`, `config.json`, trọng số và tokenizer (`models/forge-500m-chat-fir`) | [forge-500m-chat-fir](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/forge-500m-chat-fir) | `formers`, `download-fir-models` |
-| [gpt2-125m](https://huggingface.co/bobbydeveloper2014/gpt2-125m) | `model.safetensors`, `model.fir` và tokenizer (`models/gpt2-125m`) | [gpt2-125m](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/gpt2-125m) | `formers`, `download-fir-models` |
-| [huihui-moe-fir](https://huggingface.co/bobbydeveloper2014/huihui-moe-fir) | `model.fir`, trọng số và tokenizer (`models/huihui-moe-fir`) | [huihui-moe-fir](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/huihui-moe-fir) | `formers`, `download-fir-models` |
+| [DeepSeek Coder 6.7B NimQ](https://huggingface.co/bobbydeveloper2014/deepseek-coder-6.7b-nimq) | `model.nimq`, `config.json` và tokenizer | [DeepSeek inference](https://github.com/byby-corp/nimformers-framework/tree/main/test/deepseek-inference) | `infer-deepseek`, `formers` |
+| [Codestral v0.1 7B NimQ](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-7b-nimq) | trọng số base, config và tokenizer Tekken/HF | [Codestral inference](https://github.com/byby-corp/nimformers-framework/tree/main/test/codestral) | base của `infer-lora`, `formers` |
+| [Codestral v0.1 QLoRA LinearAttention](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-nimq-qlora-linearattention) | checkpoint adapter `jamba_parallel_lora.bin`, dùng base Codestral NimQ trên | [Codestral LoRA](https://github.com/byby-corp/nimformers-framework/tree/main/test/codestral) | adapter của `infer-lora`, `formers` |
+| [Mamba-3 SISO 187M NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-175m-nimq) | trọng số NimQ, config/tokenizer ở root repo và gated LoRA | [Mamba-3](https://github.com/byby-corp/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
+| [Mamba-3 SISO 1.5B NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-1.5b-nimq) | trọng số NimQ, config/tokenizer ở root repo và gated LoRA | [Mamba-3](https://github.com/byby-corp/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
+| [forge-500m-chat](https://huggingface.co/bobbydeveloper2014/forge-500m-chat) | Trọng số, tokenizer và code model (`models/forge-500m-chat`) | [forge-500m-chat](https://github.com/byby-corp/nimformers-framework/tree/main/models/forge-500m-chat) | `formers`, `download-fir-models` |
+| [forge-500m-chat-fir](https://huggingface.co/bobbydeveloper2014/forge-500m-chat-fir) | `model.fir`, `config.json`, trọng số và tokenizer (`models/forge-500m-chat-fir`) | [forge-500m-chat-fir](https://github.com/byby-corp/nimformers-framework/tree/main/models/forge-500m-chat-fir) | `formers`, `download-fir-models` |
+| [gpt2-125m](https://huggingface.co/bobbydeveloper2014/gpt2-125m) | `model.safetensors`, `model.fir` và tokenizer (`models/gpt2-125m`) | [gpt2-125m](https://github.com/byby-corp/nimformers-framework/tree/main/models/gpt2-125m) | `formers`, `download-fir-models` |
+| [huihui-moe-fir](https://huggingface.co/bobbydeveloper2014/huihui-moe-fir) | `model.fir`, trọng số và tokenizer (`models/huihui-moe-fir`) | [huihui-moe-fir](https://github.com/byby-corp/nimformers-framework/tree/main/models/huihui-moe-fir) | `formers`, `download-fir-models` |
 | [Math-SpectronNexus](https://huggingface.co/bobbydeveloper2014/Math-SpectronNexus) | Checkpoint sequence program `sequence_program.nimq` | [Math SpectronNexus](test/math_spectronnexus/README.md) | `research_sequence`, `explore_sequence`, `download-models` |
 | [bybyai-spectron](https://huggingface.co/bobbydeveloper2014/bybyai-spectron) | Checkpoint `test_nimformer` `finetune.nimq` và tokenizer BPE đi kèm | [Trainer Spectron](docs/vi/spectron-guide.md) | `spectron-nexus inference`, `download-models` |
 
@@ -585,7 +588,7 @@ và gợi ý chạy lại với `--verbose`.
 | `make formers-clean` | xoá build và binary của formers.n (`make clean` cũng xoá) |
 
 Chi tiết hơn (cấu trúc mã nguồn, luật nhận diện, phần chưa làm):
-[`../formers.n/README.md`](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md).
+[`../formers.n/README.md`](https://github.com/byby-corp/formers.n/blob/main/README.md).
 
 
 ### Train Spectron bằng `test/spectron/test_nimformer.nim`

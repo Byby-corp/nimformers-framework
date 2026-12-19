@@ -264,7 +264,7 @@ lại lifter. `formers` build rồi mở chat với
 `--models $(FORMERS_MODELS)` (mặc định `test/codestral/models`); `ARGS` khác rỗng thì
 thay toàn bộ đối số. `formers-test` kiểm tra nhận diện kiến trúc mà không nạp trọng số;
 `formers-fir-test` chạy kiểm tra parser/registry FIR và kernel Mamba-3 trên CPU; `formers-smoke` chạy một Llama ngẫu nhiên tí hon trên GPU. `formers-clean` xoá build của
-formers.n. Xem cách dùng trong [hướng dẫn formers.n](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md)
+formers.n. Xem cách dùng trong [hướng dẫn formers.n](https://github.com/byby-corp/formers.n/blob/main/README.md)
 và [lift FIR cho Codestral trên Vulkan](../en/fir-script-lift.md#codestral-on-vulkan).
 
 

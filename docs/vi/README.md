@@ -91,7 +91,7 @@ lượng tử hóa, backend, session và micro-VM.
   [backend CPU](cpu-backend.md).
 - `tensor_ops.nim`: [API tensor](tensor-ops-api.md).
 - `trace.nim`: [Trace API](trace-api.md).
-- `../formers.n/`: [runner và API module](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md),
+- `../formers.n/`: [runner và API module](https://github.com/byby-corp/formers.n/blob/main/README.md),
   [định dạng FIR](../../models/FIR.md), [lifter cho trace core](../en/fir-script-lift.md).
 - `nimformer.nim`: [API model cơ bản](base-model-api.md).
 - `test/deepseek-inference/nim_inference.nim`:

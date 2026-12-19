@@ -89,7 +89,7 @@ trong item đó.
 Nim và BybyLang gọi `runFormersBatch` với group, executable `formers-cli`,
 tham số model của CLI và các prompt. `formers.Model.generate_batch(...,
 group=group)` và `generate_ids_batch` trong Python gọi cùng API native.
-[Python API của formers.n](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md#python-api)
+[Python API của formers.n](https://github.com/byby-corp/formers.n/blob/main/README.md#python-api)
 
 Trong Nim, `runFormersBatch` trả stdout của từng prompt theo thứ tự đầu vào.
 `runFormersBatchDetailed` trả `ParallelResult` gồm cả `stdout` và `stderr`

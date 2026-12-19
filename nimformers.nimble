@@ -12,7 +12,7 @@ requires "nim >= 2.0.0"
 installFiles = @[
   "LICENSE", "nimformers.nim", "nimformers_shared.nim",
   "bindings/nimformers_shared.nim",
-  "docs/forward-hooks.md", "docs/forward-hooks.vi.md",
+  "docs/en/forward-hooks.md", "docs/vi/forward-hooks.md",
   "nimformers_lib.nim", "include/nimformers.h",
   "examples/nim/native_process_group.nim", "examples/nim/shared_library.nim",
   "examples/nim/custom_forward_hooks.nim", "examples/bybylang/shared_library.bybylang",
@@ -32,7 +32,8 @@ installFiles = @[
   "test/deepseek-inference/tokenizer_chat_template.nim",
   "test/deepseek-inference/tokenizer_regex.nim",
   "test/deepseek-inference/tokenizer_unicode.nim",
-  "vendor/bybylang/bybylang.nim", "vendor/bybylang/diag.nim",
+  "vendor/bybylang/LICENSE", "vendor/bybylang/bybylang.nim",
+  "vendor/bybylang/diag.nim", "vendor/bybylang/static_check.nim",
   "vendor/bybylang/distributed.nim", "vendor/bybylang/gpubackend.nim",
   "vendor/bybylang/mapped_file.nim", "vendor/bybylang/micro_kernel.nim",
   "vendor/bybylang/probe.nim", "vendor/bybylang/probe_data.nim",
@@ -64,7 +65,8 @@ installFiles = @[
   "test/spectron/eos_training.nim", "test/spectron/lan_training.nim",
   "test/spectron/packed_corpus.nim", "test/spectron/packed_training.nim",
   "test/spectron/spectron_inference.nim", "test/spectron/spectron_moe.nim",
-  "test/spectron/test_nimformer.nim",
+  "test/spectron/test_nimformer.nim", "test/spectron/block_decode.nim",
+  "test/spectron/test_inferencespectron.nim",
   "vendor/bybylang/backends/cpu/cpu_backend.nim",
   "vendor/bybylang/backends/cpu/cpu_jit.nim",
   "vendor/bybylang/backends/metal/metal_backend.nim",
@@ -93,7 +95,7 @@ installDirs = @[
 ]
 
 const nimFlags = "-d:release --hints:off --mm:arc --opt:speed --path:. " &
-  "--path:test/codestral --path:test/deepseek-inference --path:kernelfortest"
+  "--path:test/codestral --path:test/deepseek-inference --path:test/spectron --path:kernelfortest"
 const sharedLibrary = when defined(windows): "nimformers.dll"
   elif defined(macosx): "libnimformers.dylib"
   else: "libnimformers.so"
@@ -101,25 +103,41 @@ const workerExecutable = when defined(windows): "nimformers-worker.exe"
   else: "nimformers-worker"
 const sharedLibraryPath = "lib/" & sharedLibrary
 const workerExecutablePath = "lib/" & workerExecutable
+const libraryFlags = when defined(macosx): " --passL:-Wl,-install_name,@rpath/libnimformers.dylib"
+  else: ""
 
 installFiles.add(sharedLibraryPath)
 installFiles.add(workerExecutablePath)
 
 proc prepareBybyLang() =
-  ## Check out the exact BybyLang revision pinned by this framework commit.
-  ## Git clones made by Nimble do not initialize submodules automatically.
-  exec "git submodule update --init --recursive vendor/bybylang"
+  # Git installs use the pinned revision. The Nimble release archive already
+  # contains that revision and can be built outside a Git checkout.
+  if dirExists(".git") or fileExists(".git"):
+    exec "git submodule sync --recursive -- vendor/bybylang"
+    exec "git submodule update --init --recursive -- vendor/bybylang"
+  elif not fileExists("vendor/bybylang/gpubackend.nim"):
+    quit "Missing BybyLang runtime. Use the Nimble release archive or a recursive Git clone."
 
-task buildShared, "Build the Nimformers shared library and worker executable":
+proc prepareBuild() =
   prepareBybyLang()
   when defined(windows):
     exec "if not exist lib mkdir lib"
   else:
     exec "mkdir -p lib"
-  exec "nim c " & nimFlags & " --app:lib --nimcache:nimcache/c-api -o:" &
+
+task buildShared, "Build the Nimformers shared library and worker executable":
+  prepareBuild()
+  exec "nim c " & nimFlags & libraryFlags & " --app:lib --nimcache:nimcache/c-api -o:" &
     sharedLibraryPath & " nimformers_lib.nim"
   exec "nim c " & nimFlags & " --nimcache:nimcache/shared-worker -o:" &
     workerExecutablePath & " parallel/worker.nim"
+
+task buildSpectron, "Build the standalone Spectron inference and training executables":
+  prepareBuild()
+  exec "nim c " & nimFlags & " --nimcache:nimcache/spectron-inference " &
+    "-o:lib/spectron-nexus test/spectron/test_inferencespectron.nim"
+  exec "nim c " & nimFlags & " --nimcache:nimcache/spectron-training " &
+    "-o:lib/spectron-train test/spectron/test_nimformer.nim"
 
 before build:
   buildSharedTask()

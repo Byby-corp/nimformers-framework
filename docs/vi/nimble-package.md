@@ -6,13 +6,35 @@ Package Nimble cài facade Nim cùng source phụ thuộc, runtime BybyLang và 
 backend, kèm shared library C ABI và worker được build cho máy đích. Package
 không chứa trọng số model, checkpoint, dataset hoặc build cache.
 
+## Gói phát hành
+
+Mỗi lần đẩy lên `main` và vượt qua kiểm thử, CI tạo một [bản phát hành trên GitHub](https://github.com/byby-corp/nimformers-framework/releases)
+với tag `ci-N`. Tiêu đề gồm số lượt chạy CI và dòng đầu của commit.
+Pull request chỉ chạy build và kiểm thử. Dùng `shasum -a 256` để đối chiếu tệp
+đã tải với `SHA256SUMS`.
+
+- Chọn `linux-x86_64`, `macos-arm64` (Apple Silicon) hoặc `macos-x86_64` (Intel).
+  Sau khi giải nén, chạy `./bin/spectron-nexus --help` để xem lệnh inference
+  hoặc `./bin/spectron-train --help` để xem lệnh huấn luyện. Bạn cần chuẩn bị
+  checkpoint và tokenizer riêng. Header C nằm trong `include/`. Giữ thư viện và
+  worker cùng trong `lib/`. Để dùng Vulkan trên Linux, cần có driver và `glslc`.
+- Để dùng thư viện Nim, giải nén tệp `-nimble.tar.gz` rồi chạy `nimble install`
+  trong thư mục vừa giải nén. Gói đã có sẵn phiên bản BybyLang mà framework sử dụng.
+  Lệnh `nimble buildSpectron` tại đây sẽ tạo hai chương trình trong `lib/`.
+- GitHub Packages lưu image Linux x86-64. Chọn tag `ci-N` để dùng một bản cụ thể
+  hoặc chạy lệnh sau để dùng bản mới nhất.
+
+```sh
+docker run --rm ghcr.io/byby-corp/nimformers-framework:latest --help
+```
+
 ## Cài trực tiếp từ GitHub
 
 Có thể cài package trực tiếp từ repository công khai này mà không cần chờ được
 thêm vào package index của Nimble:
 
 ```sh
-nimble install https://github.com/bobbyshop-vui/nimformers-framework@#head
+nimble install https://github.com/byby-corp/nimformers-framework@#head
 ```
 
 Hậu tố `@#head` chọn revision hiện tại trên nhánh GitHub, bao gồm install hook
@@ -142,13 +164,13 @@ loại trừ.
 ## Cài formers.n lên trên gói này
 
 `formers-cli` và FIR lifter nằm trong repo riêng
-[formers.n](https://github.com/bobbyshop-vui/formers.n). Gói Nimble của nó phụ
+[formers.n](https://github.com/byby-corp/formers.n). Gói Nimble của nó phụ
 thuộc gói này nên một lệnh cài cả hai: Nimble cài `nimformers` trước (chạy hook
 ở trên), rồi build `formers-cli` và `firlift` trên gói đã cài và liên kết vào
 `~/.nimble/bin`.
 
 ```sh
-nimble install https://github.com/bobbyshop-vui/formers.n@#head
+nimble install https://github.com/byby-corp/formers.n@#head
 formers-cli --models <dir> --detect-only
 ```
 

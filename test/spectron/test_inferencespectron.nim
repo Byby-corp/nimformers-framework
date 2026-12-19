@@ -107,7 +107,8 @@ when isMainModule:
   var tau = DEFAULT_TAU
   for kind, key, val in getopt():
     if kind == cmdLongOption and key == "help":
-      quit(Usage, 0)
+      echo Usage.replace("test_inferencespectron", getAppFilename().extractFilename)
+      quit(0)
     if kind != cmdLongOption or val.len == 0:
       quit("Expected --name=value. See --help.", 1)
     case key

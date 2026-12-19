@@ -7,13 +7,35 @@ BybyLang runtime and backend shader files, and a target-built C ABI shared
 library with its parallel worker. It does not include model weights,
 checkpoints, datasets, or build caches.
 
+## Release packages
+
+Each successful push to `main` publishes a [GitHub Release](https://github.com/byby-corp/nimformers-framework/releases)
+tagged `ci-N`. Its title includes the workflow run number and commit subject.
+Pull requests build and test the same files without publishing. Check downloads
+against `SHA256SUMS` with `shasum -a 256`.
+
+- Choose `linux-x86_64`, `macos-arm64` (Apple Silicon) or `macos-x86_64` (Intel).
+  Extract the archive and run `./bin/spectron-nexus --help` for inference or
+  `./bin/spectron-train --help` for training. Supply your own checkpoint and
+  tokenizer. The C header is in `include/`. Keep the library and worker together
+  in `lib/`. Linux Vulkan execution also needs a working driver and `glslc`.
+- For Nim development, extract the `-nimble.tar.gz` asset and run
+  `nimble install` in the extracted directory. This archive bundles the pinned
+  BybyLang runtime. Run `nimble buildSpectron` there to build both CLIs under `lib/`.
+- GitHub Packages hosts the Linux x86-64 image. Use a specific `ci-N` tag to
+  reproduce a build or run the latest image with the following command.
+
+```sh
+docker run --rm ghcr.io/byby-corp/nimformers-framework:latest --help
+```
+
 ## Install directly from GitHub
 
 You can install the package from this public repository without waiting for it
 to be added to the Nimble package index:
 
 ```sh
-nimble install https://github.com/bobbyshop-vui/nimformers-framework@#head
+nimble install https://github.com/byby-corp/nimformers-framework@#head
 ```
 
 The `@#head` suffix selects the current GitHub branch revision, including the
@@ -161,13 +183,13 @@ benchmark artifacts are excluded.
 ## Install formers.n on top of the package
 
 `formers-cli` and the FIR lifter live in their own repository,
-[formers.n](https://github.com/bobbyshop-vui/formers.n). Its Nimble package
+[formers.n](https://github.com/byby-corp/formers.n). Its Nimble package
 depends on this one, so a single command installs both: Nimble installs
 `nimformers` first (running the hook above), then builds `formers-cli` and
 `firlift` against that installed package and links them into `~/.nimble/bin`.
 
 ```sh
-nimble install https://github.com/bobbyshop-vui/formers.n@#head
+nimble install https://github.com/byby-corp/formers.n@#head
 formers-cli --models <dir> --detect-only
 ```
 

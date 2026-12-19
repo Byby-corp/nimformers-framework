@@ -57,6 +57,7 @@ test/codestral/models/hf/
 */.DS_Store
 
 # C ABI shared library and Python artifacts
+/dist/
 /lib/
 libnimformers.dylib
 libnimformers.so

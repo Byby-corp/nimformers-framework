@@ -92,7 +92,7 @@ Use `init_process_group(devices, ratios=None)` from `nimformers.distributed`.
 For Nim or BybyLang, call `runFormersBatch` with a group, the `formers-cli`
 executable, CLI model arguments, and prompts. Python's
 `formers.Model.generate_batch(..., group=group)` and `generate_ids_batch`
-use that same native entry point. See the [formers.n Python API](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md#python-api).
+use that same native entry point. See the [formers.n Python API](https://github.com/byby-corp/formers.n/blob/main/README.md#python-api).
 
 In Nim, `runFormersBatch` returns each prompt's stdout in input order.
 `runFormersBatchDetailed` returns `ParallelResult` values with both `stdout`

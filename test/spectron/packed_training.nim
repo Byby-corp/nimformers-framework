@@ -105,7 +105,7 @@ proc packedOptions(): PackedTrainingOptions =
   var given: seq[string]
   for kind, key, val in getopt():
     if key == "help" and kind == cmdLongOption:
-      echo PackedUsage
+      echo PackedUsage.replace("test_nimformer", getAppFilename().extractFilename)
       quit(0)
     if kind != cmdLongOption or (val.len == 0 and key != "from-scratch"):
       raise newException(ValueError, "Expected --name=value. See --help.")

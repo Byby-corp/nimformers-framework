@@ -377,7 +377,8 @@ build-spectron-trainer:
 # Ensure the vendored runtime is checked out at the commit pinned by this
 # framework revision. A normal `git pull` does not update submodule contents.
 init-submodules:
-	git submodule update --init --recursive vendor/bybylang
+	git submodule sync --recursive -- vendor/bybylang
+	git submodule update --init --recursive -- vendor/bybylang
 
 build-shared: init-submodules
 	$(NIM) check $(NIMFLAGS) --nimcache:$(C_API_CHECK_NIMCACHE) $(C_API_SRC)
@@ -531,7 +532,7 @@ else
 endif
 
 # ── formers.n: the llama.cpp-style CLI and FIR lifter live in their own repository
-# (https://github.com/bobbyshop-vui/formers.n) and import this framework as an
+# (https://github.com/byby-corp/formers.n) and import this framework as an
 # installed Nimble package. These targets only forward to a sibling checkout and
 # point it at THIS checkout instead of the installed package ──
 #   make formers-cli                      build formers-cli and firlift in $(FORMERS_N_DIR)

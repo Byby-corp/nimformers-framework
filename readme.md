@@ -2,11 +2,14 @@
 
 [English](readme.md) | [Tiếng Việt](readme.vi.md)
 
+[![CI](https://github.com/byby-corp/nimformers-framework/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/byby-corp/nimformers-framework/actions/workflows/release.yml)
+[Download binaries](https://github.com/byby-corp/nimformers-framework/releases/latest) · [Nimble and container packages](docs/en/nimble-package.md#release-packages)
+
 > **formers.n** (`../formers.n/`) is the ready-to-use runner of this framework: one
 > llama.cpp-style `formers-cli` that detects the model in a folder and runs DeepSeek/Llama,
 > Codestral (Mamba-2, LoRA) or Mamba-3 SISO 187M/1.5B. Build it with `make formers-cli`;
 > usage is in [Run with formers.n](#run-deepseek-or-codestral-with-formersn-formers-cli) and
-> [`../formers.n/README.md`](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md). New: **FIR**, a model-side IR
+> [`../formers.n/README.md`](https://github.com/byby-corp/formers.n/blob/main/README.md). New: **FIR**, a model-side IR
 > (`--fir`) that lets a model name its own micro-kernels; see [FIR](docs/en/fir.md).
 
 **Benchmarks** (prefill/decode tok/s on Tesla T4 and Intel Iris Plus 640):
@@ -25,7 +28,7 @@ Start with the [documentation index](docs/en/README.md), then see [Getting Start
 Install the Nim package directly from GitHub:
 
 ```sh
-nimble install https://github.com/bobbyshop-vui/nimformers-framework@#head
+nimble install https://github.com/byby-corp/nimformers-framework@#head
 ```
 
 The `@#head` suffix installs the current GitHub branch revision. Nimble runs
@@ -130,15 +133,15 @@ These repositories contain the model files used by the inference targets in this
 
 | Repository | Contents | GitHub code | Make target |
 | --- | --- | --- | --- |
-| [DeepSeek Coder 6.7B NimQ](https://huggingface.co/bobbydeveloper2014/deepseek-coder-6.7b-nimq) | `model.nimq`, `config.json`, and tokenizer files | [DeepSeek inference](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/deepseek-inference) | `infer-deepseek`, `formers` |
-| [Codestral v0.1 7B NimQ](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-7b-nimq) | Codestral base weights, model config, and Tekken/HF tokenizer files | [Codestral inference](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/codestral) | `infer-lora` base, `formers` |
-| [Codestral v0.1 QLoRA LinearAttention](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-nimq-qlora-linearattention) | `jamba_parallel_lora.bin` adapter; uses the Codestral NimQ base above | [Codestral LoRA](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/codestral) | `infer-lora` adapter, `formers` |
-| [Mamba-3 SISO 187M NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-175m-nimq) | NimQ weights, root-level config/tokenizer, and gated LoRA checkpoint | [Mamba-3](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
-| [Mamba-3 SISO 1.5B NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-1.5b-nimq) | NimQ weights, root-level config/tokenizer, and gated LoRA checkpoint | [Mamba-3](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
-| [forge-500m-chat](https://huggingface.co/bobbydeveloper2014/forge-500m-chat) | Weights, tokenizer, and model code (`models/forge-500m-chat`) | [forge-500m-chat](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/forge-500m-chat) | `formers`, `download-fir-models` |
-| [forge-500m-chat-fir](https://huggingface.co/bobbydeveloper2014/forge-500m-chat-fir) | `model.fir`, `config.json`, weights, and tokenizer (`models/forge-500m-chat-fir`) | [forge-500m-chat-fir](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/forge-500m-chat-fir) | `formers`, `download-fir-models` |
-| [gpt2-125m](https://huggingface.co/bobbydeveloper2014/gpt2-125m) | `model.safetensors`, `model.fir`, and tokenizer files (`models/gpt2-125m`) | [gpt2-125m](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/gpt2-125m) | `formers`, `download-fir-models` |
-| [huihui-moe-fir](https://huggingface.co/bobbydeveloper2014/huihui-moe-fir) | `model.fir`, weights, and tokenizer files (`models/huihui-moe-fir`) | [huihui-moe-fir](https://github.com/bobbyshop-vui/nimformers-framework/tree/main/models/huihui-moe-fir) | `formers`, `download-fir-models` |
+| [DeepSeek Coder 6.7B NimQ](https://huggingface.co/bobbydeveloper2014/deepseek-coder-6.7b-nimq) | `model.nimq`, `config.json`, and tokenizer files | [DeepSeek inference](https://github.com/byby-corp/nimformers-framework/tree/main/test/deepseek-inference) | `infer-deepseek`, `formers` |
+| [Codestral v0.1 7B NimQ](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-7b-nimq) | Codestral base weights, model config, and Tekken/HF tokenizer files | [Codestral inference](https://github.com/byby-corp/nimformers-framework/tree/main/test/codestral) | `infer-lora` base, `formers` |
+| [Codestral v0.1 QLoRA LinearAttention](https://huggingface.co/bobbydeveloper2014/codestral-v0.1-nimq-qlora-linearattention) | `jamba_parallel_lora.bin` adapter; uses the Codestral NimQ base above | [Codestral LoRA](https://github.com/byby-corp/nimformers-framework/tree/main/test/codestral) | `infer-lora` adapter, `formers` |
+| [Mamba-3 SISO 187M NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-175m-nimq) | NimQ weights, root-level config/tokenizer, and gated LoRA checkpoint | [Mamba-3](https://github.com/byby-corp/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
+| [Mamba-3 SISO 1.5B NimQ + LoRA](https://huggingface.co/bobbydeveloper2014/mamba-siso-1.5b-nimq) | NimQ weights, root-level config/tokenizer, and gated LoRA checkpoint | [Mamba-3](https://github.com/byby-corp/nimformers-framework/tree/main/test/mamba3) | `infer-lora`, `formers` |
+| [forge-500m-chat](https://huggingface.co/bobbydeveloper2014/forge-500m-chat) | Weights, tokenizer, and model code (`models/forge-500m-chat`) | [forge-500m-chat](https://github.com/byby-corp/nimformers-framework/tree/main/models/forge-500m-chat) | `formers`, `download-fir-models` |
+| [forge-500m-chat-fir](https://huggingface.co/bobbydeveloper2014/forge-500m-chat-fir) | `model.fir`, `config.json`, weights, and tokenizer (`models/forge-500m-chat-fir`) | [forge-500m-chat-fir](https://github.com/byby-corp/nimformers-framework/tree/main/models/forge-500m-chat-fir) | `formers`, `download-fir-models` |
+| [gpt2-125m](https://huggingface.co/bobbydeveloper2014/gpt2-125m) | `model.safetensors`, `model.fir`, and tokenizer files (`models/gpt2-125m`) | [gpt2-125m](https://github.com/byby-corp/nimformers-framework/tree/main/models/gpt2-125m) | `formers`, `download-fir-models` |
+| [huihui-moe-fir](https://huggingface.co/bobbydeveloper2014/huihui-moe-fir) | `model.fir`, weights, and tokenizer files (`models/huihui-moe-fir`) | [huihui-moe-fir](https://github.com/byby-corp/nimformers-framework/tree/main/models/huihui-moe-fir) | `formers`, `download-fir-models` |
 | [Math-SpectronNexus](https://huggingface.co/bobbydeveloper2014/Math-SpectronNexus) | Sequence program checkpoint, `sequence_program.nimq` | [Math SpectronNexus](test/math_spectronnexus/README.md) | `research_sequence`, `explore_sequence`, `download-models` |
 | [bybyai-spectron](https://huggingface.co/bobbydeveloper2014/bybyai-spectron) | `test_nimformer` checkpoint `finetune.nimq` and matching BPE tokenizer | [Spectron trainer](docs/en/spectron-guide.md) | `spectron-nexus inference`, `download-models` |
 
@@ -598,7 +601,7 @@ and suggests rerunning with `--verbose`.
 | `make formers-clean` | removes the formers.n build and binary (`make clean` does too) |
 
 More detail (source layout, the detection rules, what is not done yet):
-[`../formers.n/README.md`](https://github.com/bobbyshop-vui/formers.n/blob/main/README.md).
+[`../formers.n/README.md`](https://github.com/byby-corp/formers.n/blob/main/README.md).
 
 
 ### Train Spectron with `test/spectron/test_nimformer.nim`
