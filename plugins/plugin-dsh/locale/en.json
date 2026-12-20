@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Math SpectronNexus MCP",
+    "description": "Connects the local Math SpectronNexus stdio server to expose its 21 exact-math tools, using the downloaded sequence_program policy checkpoint."
+  }
+}

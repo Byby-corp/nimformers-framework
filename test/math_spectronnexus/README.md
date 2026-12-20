@@ -1147,10 +1147,11 @@ for your Claude Code sessions in this checkout. Check it with
 connection and tools. Start a new session after rebuilding the server so it
 launches the new binary.
 
-The [project skill](../../.claude/skills/math-spectronnexus/SKILL.md) is available
-as `/math-spectronnexus`. It guides Claude to `explore_sequence` for finding
-structure or testing a formula and `research_sequence` for answering a specific
-far-term question. The MCP server also exposes the detailed [tool guide](SKILL.md)
+The shared [project skill](../../.agents/skills/math-spectronnexus/SKILL.md) is
+available as `/math-spectronnexus` (linked from
+`.claude/skills/math-spectronnexus/SKILL.md` for Claude Code). It guides Claude
+to `explore_sequence` for finding structure or testing a formula and
+`research_sequence` for answering a specific far-term question. The MCP server also exposes the detailed [tool guide](SKILL.md)
 in its instructions and as the `math_spectronnexus_guide` prompt.
 
 For a smoke test, ask Claude to use `research_sequence` to compute the sum of
@@ -1160,6 +1161,18 @@ and `question: {"index": 10500000, "modulus": 2187}`. The expected answer is
 175, independently checked by `research_benchmark.nim`. The status
 `extrapolation_from_conjectured_direction` means the tool computed the value
 using a rule inferred from the supplied terms.
+
+### DeepSeek Harness
+
+The local bundle at `plugins/plugin-dsh` connects the same binary over
+stdio and passes `--program-checkpoint=models/sequence_program.nimq` after
+`mcp`. Enable **Math SpectronNexus MCP** in Plugins if it is not already
+active; its tools appear as `mcp__math-spectronnexus__<tool>`. The repository
+shared skill at `.agents/skills/math-spectronnexus/SKILL.md` is discovered by
+DeepSeek Harness and maps all twenty-one qualified tool names and the sequence
+workflow.
+Rebuild the binary and start a new session after server changes so the MCP
+client launches the new process.
 
 ### Other MCP clients
 

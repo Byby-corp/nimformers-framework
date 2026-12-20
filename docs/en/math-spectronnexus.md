@@ -75,6 +75,15 @@ The project skill is `/math-spectronnexus`. Check the connection in Claude
 Code with `/mcp`. The MCP setup and the meaning of each checkpoint option are
 also documented in the [local MCP section](../../test/math_spectronnexus/README.md#local-mcp).
 
+For DeepSeek Harness, enable the local bundle at `plugins/plugin-dsh`
+(**Math SpectronNexus MCP** in Plugins). It exposes the tools as
+`mcp__math-spectronnexus__<tool>` and uses the downloaded
+`test/math_spectronnexus/models/sequence_program.nimq`. The shared repository
+skill at `.agents/skills/math-spectronnexus/SKILL.md` (linked from
+`.claude/skills/math-spectronnexus/SKILL.md` for Claude Code) lists all 21
+qualified tools and the sequence workflow; start a new session after rebuilding
+the server binary.
+
 ## Experimental results
 
 The solver, learned sequence explorer and route planner are experimental

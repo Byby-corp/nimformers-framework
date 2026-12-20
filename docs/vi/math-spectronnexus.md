@@ -72,6 +72,15 @@ Skill cho repo có tên `/math-spectronnexus`. Kiểm tra kết nối trong Clau
 bằng `/mcp`. Cấu hình MCP và ý nghĩa các checkpoint cũng có trong
 [mục local MCP](../../test/math_spectronnexus/README.md#local-mcp).
 
+Với DeepSeek Harness, bật bundle cục bộ tại `plugins/plugin-dsh`
+(**Math SpectronNexus MCP** trong Plugins). Bundle cung cấp các tool dưới tên
+`mcp__math-spectronnexus__<tool>` và dùng checkpoint đã tải
+`test/math_spectronnexus/models/sequence_program.nimq`. Skill dùng chung trong
+repository tại `.agents/skills/math-spectronnexus/SKILL.md` (có symlink từ
+`.claude/skills/math-spectronnexus/SKILL.md` cho Claude Code) liệt kê đủ 21 tool
+có tiền tố và quy trình xử lý dãy; hãy mở phiên mới sau khi build lại binary
+máy chủ.
+
 ## Trạng thái thử nghiệm
 
 Solver, sequence explorer và planner được học là mã nghiên cứu thử nghiệm.
