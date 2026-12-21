@@ -1,8 +1,5 @@
 name: Nimformers
-run-name: &version "2.1.0"
-
-env:
-  RELEASE_VERSION: *version
+run-name: "Nimformers CI #${{ github.run_number }}"
 
 on:
   push:
@@ -65,7 +62,7 @@ jobs:
           retention-days: 7
 
   publish:
-    name: *version
+    name: Publish release
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04

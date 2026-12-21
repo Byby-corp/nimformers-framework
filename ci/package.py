@@ -57,8 +57,6 @@ def build(temp):
     version = manifest["version"]
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected a numeric Nimble version (major.minor.patch)")
-    if os.getenv("RELEASE_VERSION", version) != version:
-        raise ValueError("Set the workflow run-name to the version in nimformers.nimble")
     name = f"nimformers-{version}"
     os_name = {"Darwin": "macos", "Linux": "linux"}[platform.system()]
     arch = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64"}[platform.machine()]

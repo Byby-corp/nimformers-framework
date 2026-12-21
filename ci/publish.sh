@@ -1,8 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-tag="${RELEASE_VERSION:?Missing Nimble version}"
-[[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+tag="$(
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+text = Path("nimformers.nimble").read_text(encoding="utf-8")
+match = re.search(r'^\s*version\s*=\s*"([^"]+)"', text, re.MULTILINE)
+if not match:
+    raise SystemExit("Missing version in nimformers.nimble")
+print(match.group(1))
+PY
+)"
+[[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+    echo "Expected a numeric Nimble version (major.minor.patch): $tag" >&2
+    exit 1
+}
 image="ghcr.io/${GITHUB_REPOSITORY,,}"
 
 # Keep already published versions immutable, including on later pushes to main.

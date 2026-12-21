@@ -11,10 +11,10 @@ không chứa trọng số model, checkpoint, dataset hoặc build cache.
 Mỗi lần đẩy lên `main`, CI build và kiểm thử các gói. Với mỗi phiên bản mới,
 [bản phát hành trên GitHub](https://github.com/byby-corp/nimformers-framework/releases)
 dùng cùng một số cho tiêu đề và tag, ví dụ `2.1.0`. Để phát hành phiên bản mới,
-cập nhật `version` trong `nimformers.nimble` và `run-name` trong workflow phát hành.
-Các phiên bản đã phát hành được giữ nguyên. Pull request chỉ chạy build và
-kiểm thử. Dùng `shasum -a 256` để đối chiếu tệp
-đã tải với `SHA256SUMS`.
+chỉ cần cập nhật `version` trong `nimformers.nimble`; CI tự đọc giá trị này cho
+tên gói, tag container và bản phát hành GitHub. Các phiên bản đã phát hành được
+giữ nguyên. Pull request chỉ chạy build và kiểm thử. Dùng `shasum -a 256` để đối
+chiếu tệp đã tải với `SHA256SUMS`.
 
 - Chọn `linux-x86_64`, `macos-arm64` (Apple Silicon) hoặc `macos-x86_64` (Intel).
   Sau khi giải nén, chạy `./bin/spectron-nexus --help` để xem lệnh inference
