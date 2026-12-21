@@ -8,12 +8,13 @@ không chứa trọng số model, checkpoint, dataset hoặc build cache.
 
 ## Gói phát hành
 
-Mỗi lần đẩy lên `main`, CI build và kiểm thử các gói. Với mỗi phiên bản mới,
+Mỗi lần đẩy lên `main`, CI build, kiểm thử và phát hành
 [bản phát hành trên GitHub](https://github.com/byby-corp/nimformers-framework/releases)
-dùng cùng một số cho tiêu đề và tag, ví dụ `2.1.0`. Để phát hành phiên bản mới,
-cập nhật `version` trong `nimformers.nimble` và `run-name` trong workflow phát hành.
-Các phiên bản đã phát hành được giữ nguyên. Pull request chỉ chạy build và
-kiểm thử. Dùng `shasum -a 256` để đối chiếu tệp
+với tag là version Nimble kèm patch bằng số thứ tự run CI, ví dụ `2.1.7`.
+`nimformers.nimble` quản lý major và minor; CI tự sinh patch nên các lần đẩy
+không trùng với phiên bản đã phát hành, và chạy lại giữ nguyên tag. Tăng major
+hoặc minor một cách chủ ý khi thêm tính năng hoặc thay đổi phá vỡ tương thích.
+Pull request chỉ build và kiểm thử. Dùng `shasum -a 256` để đối chiếu tệp
 đã tải với `SHA256SUMS`.
 
 - Chọn `linux-x86_64`, `macos-arm64` (Apple Silicon) hoặc `macos-x86_64` (Intel).

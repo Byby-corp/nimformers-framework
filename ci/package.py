@@ -57,17 +57,25 @@ def build(temp):
     version = manifest["version"]
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Expected a numeric Nimble version (major.minor.patch)")
-    if os.getenv("RELEASE_VERSION", version) != version:
-        raise ValueError("Set the workflow run-name to the version in nimformers.nimble")
-    name = f"nimformers-{version}"
+    # Every CI run publishes its own patch; nimformers.nimble owns major.minor.
+    run = os.getenv("GITHUB_RUN_NUMBER")
+    release = f"{version.rsplit('.', 1)[0]}.{run}" if run else version
+    name = f"nimformers-{release}"
     os_name = {"Darwin": "macos", "Linux": "linux"}[platform.system()]
     arch = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x86_64"}[platform.machine()]
     source = temp / f"{name}-nimble"
     native = temp / f"{name}-{os_name}-{arch}"
     stage_sources(source, manifest)
+    if release != version:
+        # The staged package reports the published version, matching the release tag.
+        nimble_file = source / "nimformers.nimble"
+        nimble_file.write_text(
+            re.sub(r'(?m)^(\s*version\s*=\s*)"[^"]+"', rf'\g<1>"{release}"',
+                   nimble_file.read_text(encoding="utf-8")),
+            encoding="utf-8")
     info = (
         "Based on https://github.com/byby-corp/nimformers-framework\n"
-        f"Version {version}\n"
+        f"Version {release}\n"
         f"Commit {output('git', 'rev-parse', 'HEAD')}\n"
         f"BybyLang {output('git', 'rev-parse', 'HEAD:vendor/bybylang')}\n"
     )
