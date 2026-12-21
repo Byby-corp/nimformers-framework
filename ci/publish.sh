@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-tag="$(
+base="$(
 python3 - <<'PY'
 from pathlib import Path
 import re
@@ -13,10 +13,13 @@ if not match:
 print(match.group(1))
 PY
 )"
-[[ "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
-    echo "Expected a numeric Nimble version (major.minor.patch): $tag" >&2
+[[ "$base" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+    echo "Expected a numeric Nimble version (major.minor.patch): $base" >&2
     exit 1
 }
+# Every run publishes its own patch number; nimformers.nimble owns major.minor.
+run="${GITHUB_RUN_NUMBER:?Missing GITHUB_RUN_NUMBER}"
+tag="${base%.*}.${run}"
 image="ghcr.io/${GITHUB_REPOSITORY,,}"
 
 # Keep already published versions immutable, including on later pushes to main.

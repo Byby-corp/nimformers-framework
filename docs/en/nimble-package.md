@@ -9,13 +9,14 @@ checkpoints, datasets, or build caches.
 
 ## Release packages
 
-Every push to `main` builds and tests the packages. Each new version publishes a
+Every push to `main` builds, tests and publishes a
 [GitHub Release](https://github.com/byby-corp/nimformers-framework/releases)
-with a numeric title and tag, such as `2.1.0`. To release a new version, update
-only `version` in `nimformers.nimble`; CI reads that value for package names,
-container tags, and the GitHub Release. Existing versions remain unchanged.
-Pull requests only build and test. Check downloads against `SHA256SUMS` with
-`shasum -a 256`.
+whose tag is the Nimble version with the CI run number as the patch, such as
+`2.1.7`. `nimformers.nimble` owns the major and minor numbers; CI supplies the
+patch, so pushes never collide with an already published version and reruns
+keep their tag. Bump major or minor deliberately for new capabilities or
+breaking changes. Pull requests build and test without publishing. Check
+downloads against `SHA256SUMS` with `shasum -a 256`.
 
 - Choose `linux-x86_64`, `macos-arm64` (Apple Silicon) or `macos-x86_64` (Intel).
   Extract the archive and run `./bin/spectron-nexus --help` for inference or
