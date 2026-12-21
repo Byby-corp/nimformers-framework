@@ -1,5 +1,5 @@
 # Nim package facade and dynamic C ABI bindings.
-version       = "2.2.0"
+version       = "2.1.0"
 author        = "Nimformers contributors"
 description   = "Nim inference, tensor kernels, and BybyLang runtime"
 license       = "MIT"
